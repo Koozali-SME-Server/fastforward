@@ -10,7 +10,7 @@ Summary: fastforward handles qmail forwarding according to a cdb database
 %define name fastforward
 Name: %{name}
 %define version 0.51
-%define release 5
+%define release 6
 Version: %{version}
 Release: %{release}%{?dist}
 License: Daniel J. Bernstein
@@ -20,7 +20,8 @@ URL: http://cr.yp.to/%{name}.html
 Patch0: %{name}-%{version}.patch.2001020500
 BuildRoot: /var/tmp/%{name}-%{version}-%{release}-buildroot
 Provides: fastforward
-Requires: qmail
+#Requires: qmail
+Requires: /var/qmail/bin/qmail-queue
 BuildRequires: groff
 AutoReqProv: no
 
@@ -49,6 +50,9 @@ mechanisms instead. fastforward does support program deliveries from
 /etc/aliases.
 
 %changelog
+* Wed Dec 04 2024 Jean-Philippe Pialasse <jpp@koozali.org> 0.51-6.sme
+- requires qmail-queue rather than qmail rpm for mini-qmail compatibility
+
 * Thu Mar 14 2024 Jean-Philippe Pialasse <jpp@koozali.org> 0.51-5.sme
 - fix debuginfo empty filelist [SME: 12504]
 
